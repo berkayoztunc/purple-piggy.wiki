@@ -1,6 +1,4 @@
-## Solana programını VUE js ile kullanma 
-
-Selam şimdi solana ağında devnet üzerine yüklediğimiz bir program ile VUE ile nasıl bağlantı kurulur ona bakalım.
+Şimdi solana ağında devnet üzerine yüklediğimiz bir program ile VUE ile nasıl bağlantı kurulur ona bakalım.
 Genellikle react örnekleri mevcut, ama ben bu eğitimde vue'de kullanabiliceğini göstericeğim. O yüzden herkez next yada react öğrenmesine gerek yok. 
 
 vue için gerekli olan `solana-vue-wallet` kurmanız, diğer anchor, serum ve web3 zaten ts olarak uygun bir şekilde çalışmakta. Wallet bağlantısı kurmak içinde useAnchorWallet hooku veya useWallet hooku kullanabilirsiniz. ben bu işlemler için useWorkspace.ts dosyasını oluşturdum. İçerisinde `program`, `wallet` ve `Provider` bağlantılarını kuruyorum. Sistemin tüm web3 ayarlarıda o dosyada bulunkatadır.
