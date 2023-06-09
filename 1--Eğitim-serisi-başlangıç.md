@@ -1,4 +1,4 @@
-# Baştan sona bir solana örnek eğitimi
+# Baştan sona bir solana eğitimi
 Selam herkeze, internet de genelde örnekler arasında 100% döngüyü sağlayan pek örnekler bulamadığım için madem öyle ben bildiklerimle bir örnek yapıyım dedim. Bu seride 3 farklı alan anlatıcağım, tabi içerisinde bir çok teknoloji var.
  
 ## Sistemler
