@@ -1,4 +1,4 @@
-Şimdi solana ağında devnet üzerine yüklediğimiz bir program ile VUE ile nasıl bağlantı kurulur ona bakalım.
+Selam şimdi solana ağında devnet üzerine yüklediğimiz bir program ile VUE ile nasıl bağlantı kurulur ona bakalım.
 Genellikle react örnekleri mevcut, ama ben bu eğitimde vue'de kullanabiliceğini göstericeğim. O yüzden herkez next yada react öğrenmesine gerek yok. 
 
 vue için gerekli olan `solana-vue-wallet` kurmanız, diğer anchor, serum ve web3 zaten ts olarak uygun bir şekilde çalışmakta. Wallet bağlantısı kurmak içinde useAnchorWallet hooku veya useWallet hooku kullanabilirsiniz. ben bu işlemler için useWorkspace.ts dosyasını oluşturdum. İçerisinde `program`, `wallet` ve `Provider` bağlantılarını kuruyorum. Sistemin tüm web3 ayarlarıda o dosyada bulunkatadır.
@@ -43,3 +43,33 @@ Bu işlemlerden sonra http://localhost:5173/ adresinden uygulamayı görebilirsi
 Bu işlemden sonra artık ara yüz sizin sisteminize bağlanıcaktır. Artık arayüzden programı kullanabilirsiniz.
 
 
+
+# Kod içersinde olan önemli detaylar
+
+
+## PDA hesabını ağ üzerinden oluma
+
+Program detaylarında bahsettiğim benzersiz program hesabını oluşturmak için aşağıdaki kodu kullanabilirsiniz. Burada okuma veya yazman yaparken program üzerinden neden o kadar karmaşık işlemler yaptığımızı anlayabilirsiniz. normalde `findProgramAddressSync` daha karmaşık arrayler alabilir ve duruma göre farklı PDA'ler üretebilmekte. Ben vurda sadece sisteme bağlı olan wallet ve gönderilen isim üzerinden PDA hesabını buluyorum.
+
+```ts
+const handlePDA = async (name:string,wallet:Wallet) => {
+        const [vault, bump] =
+            await PublicKey.findProgramAddressSync(
+                [
+                    Buffer.from("vault"), 
+                    Buffer.from(name),
+                    wallet.publicKey.toBytes(),
+                ],
+                programID
+            );
+        return vault;
+    };
+```
+
+Peki sonrasında bu PDA numarası ile nasıl hesabın bilgilerini oluyoruz ? 
+```ts
+const { program ,handlePDA} = useWorkspace();
+
+const resp = await program.value.account.vault.fetch(await handlePDA("my awesome vault")); // burda PDA.value yerine yukarıda oluşturduğumuz PDA hesabını yazıyoruz.
+const resp =  await program.value.account.vault.all(); // burda tüm PDAları çekebilirsiniz.
+```
