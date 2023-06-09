@@ -1,0 +1,1 @@
+![](https://raw.githubusercontent.com/berkayoztunc/purple-piggy/master/tutorials/images/icon.png)
