@@ -1,6 +1,4 @@
-# Solana programının kurulması
-
-başladamdan önce medium üzerindeki gereksinimleri okuduğunuzdan emin olun. 
+başladamdan önce gereksinimleri okuduğunuzdan emin olun. 
 
 öncelikle repoyu indiriyoruz.
 ```
@@ -85,7 +83,7 @@ Pubkey'inizi merak ediyorsanız `solana address` komutu ile öğrenebilirsiniz.
 
 Cüzdanınız localnet ile çalışıyorsa onu devnet ile çalıştırmak için `solana config set --url https://api.devnet.solana.com` komutunu kullanabilirsiniz.
 
-Solana cüzdanı kurmadıysanız medium yazsındaki link üzerinde takip edin.
+Solana cüzdanı kurmadıysanız başlangıç linkleri üzerinde takip edin.
 
 
 
