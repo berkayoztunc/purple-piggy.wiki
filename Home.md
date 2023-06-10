@@ -1,3 +1,8 @@
+
+
+https://github.com/berkayoztunc/purple-piggy/assets/9355585/610b49b9-4eb4-4ac2-8211-306032769fff
+
+
 * [1 Eğitim serisi başlangıç](https://github.com/berkayoztunc/purple-piggy/wiki/1--E%C4%9Fitim-serisi-ba%C5%9Flang%C4%B1%C3%A7)
 * [2 Anchor Programının Kurulumu](https://github.com/berkayoztunc/purple-piggy/wiki/2--Anchor-Program%C4%B1n%C4%B1n-Kurulumu)
 * [3 Solana Programı Testi](https://github.com/berkayoztunc/purple-piggy/wiki/3--Solana-Program%C4%B1-Testi)
