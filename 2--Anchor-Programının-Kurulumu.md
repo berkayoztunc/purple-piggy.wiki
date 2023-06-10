@@ -145,6 +145,7 @@ impl CreateVault<'_> {
 }
 ```
 
+## name_seed fonksiyonu ve seed detayları
 
 Bir diğer fonksiyon ise `name_seed` bu fonksiton ise gelen parametreyi uzunluğunu 32 birime küçültüp geri dönmesini sağlıyor. Peki bu init kısmında ne işe yarıyor ? 
 
@@ -159,14 +160,19 @@ Bir diğer fonksiyon ise `name_seed` bu fonksiton ise gelen parametreyi uzunluğ
         ],
         bump)]
 ```
-Gördüğünüz anchor üzerinde bir PDA oluştururken `init` parametresi verilmekte. sonrasında payer, space,seeds ve bump gelmekte. 
-Burdaki space'i hesaplamayı az önce açıkladım. Geriye `seeds` nedir ve neden bu kadar komplex ? 
-Seed bir PDA adresi oluşturmak için veriken argümanlar array'i dir. Solana ağı üzerinde PDA açarken bu seedler sayesinde privite anahtarı olamayan benzersiz bir cüzdan numarası üretebilmektesiniz. Genelde solana programları ile bu PDA hesapları ile iletişime geçmekteyiz. Yanlız burda çok üzücü bir durum var, kişiler kendi PDA'leriniz listelerse bile anlamlı olmuyor. Bunu offchain veya başka bir metod ile anlaşabilir bir erişim yapmanız gerekmekte. Eğer seed benzersiz değişkenler vermezseni sonuçlar herzaman aynı üretilir, ve init olan bir PDA pubkey'i birdaha üretilemez. Bu yüzden `name_seed` fonksiyonu ile gelen `name` değerini 32 byte'a küçültüp geri döndürüyoruz, üzerine  'vault' metinin byte şekilde ekliyoruz ve en son olarak `authority` değerini ekliyoruz. Bu sayede her PDA adresi farklı olucak ve aynı isimdeki PDA adresleri aynı cüzdan için aynı olucak olucak. Seed kısmı biraz karmaşık olabilir ama faydalarını anladığınızda solana ağı içğnde bir cüzdan adresi ile aynı program için birden fazla PDA oluşturmayı anlamış olucaksınız. 
+Gördüğünüz anchor üzerinde bir PDA oluştururken `init` parametresi verilmekte. sonrasında payer, space, seeds ve bump gelmekte. 
+Burdaki space'i hesaplamayı az önce açıkladım. 
+
+Geriye `seeds` nedir ve neden bu kadar karmaşık ? 
+
+Seed bir PDA adresi oluşturmak için veriken argümanlar array'i dir. Solana ağı üzerinde PDA açarken bu seedler sayesinde privite anahtarı olamayan benzersiz bir cüzdan numarası üretebilmektesiniz. Genelde solana programları ile bu PDA hesapları ile iletişime geçmekteyiz. Yalnız burda çok üzücü bir durum var, kişiler kendi PDA'leriniz listelerse bile anlamlı olmuyor. 
+
+Bunu off-chain veya başka bir metod ile anlaşabilir bir erişim yapmanız gerekmekte. Eğer seed benzersiz değişkenler vermezseni sonuçlar herzaman aynı üretilir, ve init olan bir PDA pubkey'i birdaha üretilemez. Bu yüzden `name_seed` fonksiyonu ile gelen `name` değerini 32 byte'a küçültüp geri döndürüyoruz, üzerine  'vault' metinin byte şekilde ekliyoruz ve en son olarak `authority` değerini ekliyoruz. Bu sayede her PDA adresi farklı olucak ve aynı isimdeki PDA adresleri aynı cüzdan için aynı olucak olucak. Seed kısmı biraz karmaşık olabilir ama faydalarını anladığınızda solana ağı içğnde bir cüzdan adresi ile aynı program için birden fazla PDA oluşturmayı anlamış olucaksınız. 
 
 
-## DPA'den sol çekme
+## DPA'den sol transfer etme
 
-Noramlde bu işlem için bir invoke gerçekleştirmeniz gerekmekte. Ama bir PDA ve imzacınız ver ise PDA'niz otamatik olarak native değişiklik yapabilmekte. `Claim` fonksiyonunda bu metodu kullandım örneklem olması açısında. Burdaki imzalıyıcı ve PDA izinlerine hakim olmanız gerekmekte. Aksi taktirde yalnışlıkla programınız zararlı bir yazılıma dönüşebilir. 
+Normalde bu işlem için bir invoke gerçekleştirmeniz gerekmekte. Ama bir PDA ve imzacı var ise PDA'niz otomatik olarak native değişiklik yapabilmekte. `Claim` fonksiyonunda bu metodu kullandım örneklem olması açısında. Burdaki imzalıyıcı ve PDA izinlerine hakim olmanız gerekmekte. Aksi taktirde yanlışlıkla programınız zararlı bir yazılıma dönüşebilir. 
 
 ```rust
    **vault.to_account_info().try_borrow_mut_lamports()? -= money;
