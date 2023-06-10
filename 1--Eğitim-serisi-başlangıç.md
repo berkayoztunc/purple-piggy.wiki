@@ -39,13 +39,16 @@ https://stackblitz.com
 
 # Sistem özeti
 ## Bu program ne iş yapıyor ?
+![](https://github.com/berkayoztunc/purple-piggy/blob/master/tutorials/images/ss1.png)
 Örnek de ki program verilen cüzdan adreslerini(Pubkey) ve bu cüzdan oranlarına göre bir kumbara hesabı oluşturuyor. Oluşan bu cüzdana yarırılan para orana göre dağılım sağlıyor, ve cüzdan oluştururken verilen pubkey'ler bu kumbaradan para çekebiliyor, özetlemek gerekirse basit ama yinede temel mekanikler içeren bir örnek. 
 ## Programın amacı ve vizyonu nedir ? 
 Bir bağış, ödeme veya ortak birikim yaparken, güven odaklı para dağılımı sağlanması. Temelde inovasyonel olan kısım dağılım oranlarının solana programı tarafından hesaplanması ve manüpilasyona kapalı olması. 
 #### Programın çalışmasına bir örnek;
-Solana superteamtr bir bounty yayınladı ve bu bounty de bir tutorial yapılarak ödül kazanılma durumu söz konusu. PurplePiggy(bizim örnek programın adı) ile 4 farklı developer %25 olucak şekilde bir kumbara oluşturuyoruz, olurda etkinliği kazanırsak, ödül bu kumbaraya yatırılıyor ve tüm geliştiriciler başlangıçta belirledikde orana göre kumbaradan paralarını alabiliyorlar 🥳 örnek aşırı gerçekçi bu arada. Micro ölçekli örneği bu ama bunu geniş ölçekli bir alanda işletmelerin gelirlerini kırılımlamalarını da bu sayede sağlayabilirsiniz. 
+Solana superteamtr bir bounty yayınladı ve bu bounty de bir tutorial yapılarak ödül kazanılma durumu söz konusu. PurplePiggy(bizim örnek programın adı) ile 4 farklı developer %25 olucak şekilde bir kumbara oluşturuyoruz, olurda etkinliği kazanırsak, ödül bu kumbaraya yatırılıyor ve tüm geliştiriciler başlangıçta belirtledikde orana göre kumbaradan paralarını alabiliyorlar 🥳 örnek aşırı gerçekçi bu arada. Micro ölçekli örneği bu ama bunu geniş ölçekli bir alanda işletmelerin gelirlerini kırılımlamalarını da bu sayede sağlayabilirsiniz. 
 
 Evet sanırım yapıcağımız örneğe biraz hakim oldunuz o zaman hemen sistemi adım adım geliştirdiğimize geçelim
+
+
 
 
 
