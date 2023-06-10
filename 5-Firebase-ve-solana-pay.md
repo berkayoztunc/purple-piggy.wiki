@@ -1,10 +1,10 @@
 
 Normalde çoğu örnek Next.js üzerinde vercel deploy olarak yapılmış, bende farklı bir deploy deneyimi eklemek istedim. Firebase üzerinde firestore ile daha programatik bir ödeme sistemi yapabilirsiniz, ve her şeyi serverless bir şekilde sunabilirsiniz. Firebase'in hosting'i üzerinde dapp'iniz statik bir şekilde yayınlayabilirsiniz. Bu tarz özellikler için firebase'i tercih ettim, ayıca kimse yapmamış.
 
-## firebase kurulumu
+## firebase kurulumu
 firebase üzerinden cloud function kısmı ücretsiz ve oldukça fazla request sayısı sağlamakta. Tabi bunun için firebase projenizin "blaze" planında olması gerekmekte. Olurda aşım gerçekleşirse kartınızdan para çekilir.
 
-Firebase oluşturmak için [buraya](https://console.firebase.google.com/) tıklayın. Sonrasında gmail hesabınız ile giriş yapın. Giriş yaptık dan sonra plan seçim kısmında "blaze" plana geçebilirsiniz. Bu işlemlerde tamamsa "functions" kısmına geçebiliriz. Burada functions'ı aktif ettiğimizde bize bir kurulum yönergesi vericek. Ordaki kurulumları yaptıkdan sonra firebase cli ve çalışıcağınız klasör hazır. 
+Firebase oluşturmak için [buraya](https://console.firebase.google.com/) tıklayın. Sonrasında gmail hesabınız ile giriş yapın. Giriş yaptık dan sonra plan seçim kısmında "blaze" plana geçebilirsiniz. Bu işlemlerde tamamsa "functions" kısmına geçebiliriz. Burada functions'ı aktif ettiğimizde bize bir kurulum yönergesi vericek. Ordaki kurulumları yaptık dan sonra firebase cli ve çalışıcağınız klasör hazır. 
 
 kurulum kodları
 ```
@@ -42,7 +42,9 @@ biraz zamanım kısıtlı olduğu için index.ts üzerinde çok fazla parametre 
 
 ## Firebase deploy
 
-firebase deploy için öncelikle firebase cli kurulumu yapmanız gerekmekte. Bu işlem sonrasıda sistem size bir url vericektir bunu firebase üzerinden functions kısmından öğrenebilirsiniz. Orada `triger` alanında url şeklinde yer almakta.
+firebase deploy için öncelikle firebase cli kurulumu yapmanız gerekmekte. Bu işlem sonrasıda sistem size bir url vericektir bunu firebase üzerinden functions kısmından öğrenebilirsiniz. Orada `trigger` alanında url şeklinde yer almakta.
+
+![](https://github.com/berkayoztunc/purple-piggy/blob/master/tutorials/images/fireabase.png)
 
 ```
 firebase deploy --only functions
