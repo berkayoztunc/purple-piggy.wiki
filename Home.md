@@ -1,1 +1,5 @@
-Welcome to the purple-piggy wiki!
+* [Başlangıç](https://github.com/berkayoztunc/purple-piggy/wiki/1--E%C4%9Fitim-serisi-ba%C5%9Flang%C4%B1%C3%A7)
+* [Anchor ](https://github.com/berkayoztunc/purple-piggy/wiki/2--Anchor-Program%C4%B1n%C4%B1n-Kurulumu)
+* [Anchor test](https://github.com/berkayoztunc/purple-piggy/wiki/3--Solana-Program%C4%B1-Testi)
+* [Vue ile front-end](https://github.com/berkayoztunc/purple-piggy/wiki/4-Solana-program%C4%B1n%C4%B1-VUE-ile-kullanma)
+* [Firabase ile solana pay](https://github.com/berkayoztunc/purple-piggy/wiki/5-Firebase-ve-solana-pay)
