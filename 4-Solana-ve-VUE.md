@@ -1,6 +1,6 @@
 Selam! Şimdi Solana ağındaki bir devnet üzerinde yüklediğimiz bir programı Vue.js ile nasıl bağlantı kurabileceğimizi inceleyelim. Genellikle React örnekleri yaygındır, ancak bu eğitimde Vue.js kullanarak da aynı işlemi gerçekleştirebileceğimizi göstereceğim. Dolayısıyla, herkesin Next.js veya React öğrenmesine gerek yok.
 
-Vue.js için gerekli olan solana-vue-wallet kütüphanesini projenize eklemeniz gerekmektedir. Diğer gereksinimler olan Anchor, Serum ve Web3 zaten TypeScript olarak uyumlu bir şekilde çalışmaktadır. Wallet bağlantısı kurmak için useAnchorWallet veya useWallet hook'larını kullanabilirsiniz. Ben bu işlemleri gerçekleştirmek için useWorkspace.ts dosyasını oluşturdum. Bu dosyada program, wallet ve Provider bağlantılarını kuruyorum. Aynı zamanda sistemdeki tüm Web3 ayarları da bu dosyada bulunmaktadır.
+Vue.js için gerekli olan solana-vue-wallet kütüphanesini projenize eklemeniz gerekmektedir. Diğer gereksinimler olan Anchor, Serum ve Web3 zaten TypeScript olarak uyumlu bir şekilde çalışmaktadır. Wallet bağlantısı kurmak için useAnchorWallet veya useWallet kullanabilirsiniz. Ben bu işlemleri gerçekleştirmek için useWorkspace.ts dosyasını oluşturdum. Bu dosyada program, wallet ve Provider bağlantılarını kuruyorum. Aynı zamanda sistemdeki tüm Web3 ayarları da bu dosyada bulunmaktadır.
 
 Vue projemizin dizini aşağıdaki gibi olmalıdır:
     
@@ -47,7 +47,7 @@ Bu işlemden sonra artık ara yüz sizin sisteminize bağlanıcaktır. Artık ar
 
 ## PDA hesabını ağ üzerinden okuma
 
-Program detaylarında bahsettiğim benzersiz program hesabını oluşturmak için aşağıdaki kodu kullanabilirsiniz. Burada okuma veya yazman yaparken program üzerinden neden o kadar karmaşık işlemler yaptığımızı anlayabilirsiniz. normalde `findProgramAddressSync` daha karmaşık array'ler alabilir ve duruma göre farklı PDA'ler üretebilmekte. Ben burda sadece sisteme bağlı olan wallet ve gönderilen isim üzerinden PDA hesabını buluyorum.
+Program detaylarında bahsettiğim benzersiz program hesabını oluşturmak için aşağıdaki kodu kullanabilirsiniz. Burada okuma veya yazman yaparken program üzerinden neden o kadar karmaşık işlemler yaptığımızı anlayabilirsiniz. normalde `findProgramAddressSync` daha karmaşık array ler alabilir ve duruma göre farklı PDA'ler üretebilmekte. Ben burda sadece sisteme bağlı olan wallet ve gönderilen isim üzerinden PDA hesabını buluyorum.
 
 ```ts
 const handlePDA = async (name:string,wallet:Wallet) => {
@@ -77,7 +77,7 @@ const resp =  await program.value.account.vault.all(); // burda tüm PDAları ç
 
 QR oluşturmak için solana-pay kütüphanesinin `createQR` ve `encodeURL` fonksiyonlarını kullanabilirsiniz. Bu fonksiyonlar için gerekli olan URL'yi bir sonraki adımda daha detaylı anlatacağım. 
 
-Burada solana pay için bir QR oluşturuyoruz, QR için bir GET api ucuna ihtiyacımız var. Burada sadece front'en için öenli olan noktası. Api ucuna eklenicek parametreleri `encodeURL` fonksiyonuna göndermeniz. 
+Burada solana pay için bir QR oluşturuyoruz, QR için bir GET api ucuna ihtiyacımız var. Burada sadece front-end için öneli olan noktası. Api ucuna eklenicek parametreleri `encodeURL` fonksiyonuna göndermeniz. 
 
 
 
