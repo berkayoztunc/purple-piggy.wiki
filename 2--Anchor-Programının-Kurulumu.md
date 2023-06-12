@@ -1,13 +1,14 @@
-başladamdan önce gereksinimleri okuduğunuzdan emin olun. 
+Başlamadan önce gereksinimleri okuduğunuzdan emin olun.
 
-öncelikle repoyu indiriyoruz.
+Öncelikle repoyu indiriyoruz:
 ```
 git clone https://github.com/berkayoztunc/purple-piggy
 cd purple-piggy
 ```
 
 
-üzerinde çalışıcağımız program bu klasörde bulunmakta.
+Üzerinde çalışacağımız program bu klasörde bulunmaktadır:
+
 ```sh
 anchor.toml
 program/purple-piggy
@@ -17,10 +18,9 @@ program/purple-piggy
         |__lib.rs
 ```
 ### anchor.toml dosyası
-anchor.toml dosyası programın deploy edilmesi için gerekli bilgileri içerir. 
+anchor.toml dosyası programın deploy edilmesi için gerekli bilgileri içerir.
 
-anchor.toml dosyasındaki solana cli wallet ve program id bilgilerini güncelliyoruz.
-güncelenmesi gerekli olanlar `wallet` ve `purple_piggy` alanlarıdır.
+anchor.toml dosyasındaki solana cli wallet ve program id bilgilerini güncelliyoruz. Güncellenmesi gereken alanlar wallet ve purple_piggy alanlarıdır:
 
 ```toml
 .
@@ -35,17 +35,21 @@ purple_piggy = "FZaN7Fs58eKPa6NJ93EeKt1j5x6ZUcCAGsKif7mgeWaZ" // program id
 cluster = "devnet"
 wallet = "/home/forge/.config/solana/id.json" // burdaki id.json dosyası solana cli wallet oluştururken oluşturduğumuz dosya
 ```
+Öncelikle cüzdan dosyasını güncelliyoruz. Bu işlem tamamlandıktan sonra programı build alıp güncelliyoruz:
 
-öncelikle cüzdan dosyası kısmını güncelliyoruz.Bu işlem tamamlandıkdan sonra programı build alıp güncelliyoruz
+
 ```sh
 anchor build
 ```
 
-Build işlemi tamamlandıkdan sonra programı deploy ediyoruz.
+Build işlemi tamamlandıktan sonra programı deploy ediyoruz:
+
+
 ```sh
 anchor deploy
 ```
-sistem çıktısı bu şekilde olucaktır(eğer yeterli SOL varsa)
+Sistem çıktısı bu şekilde olacaktır (eğer yeterli SOL varsa):
+
 ```sh
 Deploying workspace: https://api.devnet.solana.com
 Upgrade authority: /home/forge/.config/solana/id.json
@@ -56,13 +60,16 @@ Program Id: FzKXXLpRcNi6MsvS4o6LsbqPCUmP9XvCXntrcAhXdjc4
 Deploy success
 ```
 
-Sonuç içerisinde `Program Id: FzKXXLpRcNi6MsvS4o6LsbqPCUmP9XvCXntrcAhXdjc4`yeni bir program id görüceksiniz. Bu program idyi `anchor.toml` dosyasındaki `purple_piggy` alanına yazıyoruz. Bununlada bitmedi `lib.rs` dosyasındaki `program_id` alanınıda güncelliyoruz.
+Sonuç içerisinde Program Id: FzKXXLpRcNi6MsvS4o6LsbqPCUmP9XvCXntrcAhXdjc4 yeni bir program id göreceksiniz. Bu program id'yi anchor.toml dosyasındaki purple_piggy alanına yazıyoruz. Bununla bitmedi, lib.rs dosyasındaki program_id alanını da güncelliyoruz:
+
+
 
 ```rust
 declare_id!("FzKXXLpRcNi6MsvS4o6LsbqPCUmP9XvCXntrcAhXdjc4");
 ```
 
-bu işlemler sonunda artık kendi cüzdanınız ile kendi programınızı kullanabilirsiniz. Ve ilerlemeye devam edebilirsiniz.
+Bu işlemler sonunda artık kendi cüzdanınız ile kendi programınızı kullanabilirsiniz ve ilerlemeye devam edebilirsiniz.
+
 
 ### Ek bilgi 
 
