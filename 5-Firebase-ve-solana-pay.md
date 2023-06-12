@@ -1,12 +1,11 @@
+Normalde çoğu örnekte Next.js üzerinde Vercel deploy olarak yapılmış. Ben de farklı bir deploy deneyimi eklemek istedim. Firebase üzerinde Firestore ile daha programatik bir ödeme sistemi yapabilirsiniz ve her şeyi serverless bir şekilde sunabilirsiniz. Firebase'in hosting'i üzerinde dapp'inizi statik bir şekilde yayınlayabilirsiniz. Bu tarz özellikler için Firebase'i tercih ettim; ayrıca kimse bunu daha önce yapmamış.
 
-Normalde çoğu örnek Next.js üzerinde vercel deploy olarak yapılmış, bende farklı bir deploy deneyimi eklemek istedim. Firebase üzerinde firestore ile daha programatik bir ödeme sistemi yapabilirsiniz, ve her şeyi serverless bir şekilde sunabilirsiniz. Firebase'in hosting'i üzerinde dapp'iniz statik bir şekilde yayınlayabilirsiniz. Bu tarz özellikler için firebase'i tercih ettim, ayıca kimse yapmamış.
+Firebase Kurulumu
+Firebase üzerinden Cloud Functions kısmı ücretsizdir ve oldukça fazla request sayısı sağlamaktadır. Bunun için Firebase projenizin "blaze" planında olması gerekmektedir. Eğer aşım gerçekleşirse kartınızdan para çekilecektir.
 
-## firebase kurulumu
-firebase üzerinden cloud function kısmı ücretsiz ve oldukça fazla request sayısı sağlamakta. Tabi bunun için firebase projenizin "blaze" planında olması gerekmekte. Olurda aşım gerçekleşirse kartınızdan para çekilir.
+Firebase oluşturmak için [buraya](https://console.firebase.google.com/) tıklayın. Sonrasında Gmail hesabınızla giriş yapın. Giriş yaptıktan sonra plan seçim kısmında "blaze" plana geçebilirsiniz. Bu işlemler tamamlandıysa "Functions" kısmına geçebiliriz. Functions'ı aktif ettiğimizde bize bir kurulum yönergesi verilecektir. Oradaki kurulumları tamamladıktan sonra Firebase CLI ve çalışacağınız klasör hazır olacaktır.
 
-Firebase oluşturmak için [buraya](https://console.firebase.google.com/) tıklayın. Sonrasında gmail hesabınız ile giriş yapın. Giriş yaptık dan sonra plan seçim kısmında "blaze" plana geçebilirsiniz. Bu işlemlerde tamamsa "functions" kısmına geçebiliriz. Burada functions'ı aktif ettiğimizde bize bir kurulum yönergesi vericek. Ordaki kurulumları yaptık dan sonra firebase cli ve çalışıcağınız klasör hazır. 
-
-kurulum kodları
+Kurulum kodları:
 ```
 npm install -g firebase-tools
 mkdir solana-qr
@@ -16,13 +15,13 @@ firebase init functions
 ```
 
 
-Kurulum sırasında typescript seçmeyi unutmayın ve mutlaka node@18 kullanın. 
+Kurulum sırasında TypeScript seçmeyi unutmayın ve mutlaka Node.js'in 18. sürümünü kullanın.
 
-Tüm kurulumlar tamam sıra geldi kod yazmaya.
+Tüm kurulumlar tamamlandı, sıra geldi kod yazmaya.
 
-functions için kodlar `/functions/src/index.ts` içerisine yazılacak.
+Functions için kodlar /functions/src/index.ts içerisine yazılacaktır.
 
-proje dosya dizini 
+Proje dosya dizini:
 ```
 - functions
   - src
@@ -30,11 +29,12 @@ proje dosya dizini
     - idl.ts // programın IDL dosyası
 ```
 
-Kod içersindeki fonksiyonlar için index.ts üzerinden detaylıca not edilmiştir. 
+Kod içerisindeki fonksiyonlar için index.ts üzerinde detaylı açıklamalar bulunmaktadır.
 
-## Önemli değişkenler 
+## Önemli Değişkenler
+Zamanımın kısıtlı olduğu için index.ts üzerinde çok fazla parametre ve environment değişkeni tanımlayamadım, ancak sistem içinde bir adet önemli alan bulunmaktadır: Program ID kısmı. Bu kısma daha önceki adımlarda Anchor üzerinde ürettiğiniz program ID'sini girmeniz gerekmektedir. İsterseniz response mesajlarını ve sistem logosunu da özelleştirebilirsiniz.
 
-biraz zamanım kısıtlı olduğu için index.ts üzerinde çok fazla parametre ve env tanımlaması yapamadım ama sistem içinde bir adet önemli lan var. Program ID kısmı. Bu kısma daha önceki adımlarda anchor üzerinde ürettiğiniz programID'nizi girmeniz gerekmekte. İsterseniz response mesajlarını ve sistem logosunuda özelleştirebilirsiniz.
+
 
 ```ts
  const programID = new web3.PublicKey("FZaN7Fs58eKPa6NJ93EeKt1j5x6ZUcCAGsKif7mgeWaZ");
@@ -42,7 +42,7 @@ biraz zamanım kısıtlı olduğu için index.ts üzerinde çok fazla parametre 
 
 ## Firebase deploy
 
-firebase deploy için öncelikle firebase cli kurulumu yapmanız gerekmekte. Bu işlem sonrasıda sistem size bir url vericektir bunu firebase üzerinden functions kısmından öğrenebilirsiniz. Orada `trigger` alanında url şeklinde yer almakta.
+Firebase deploy işlemi için öncelikle Firebase CLI kurulumunu yapmanız gerekmektedir. Bu işlem tamamlandıktan sonra sistem size bir URL verecektir; bu URL'yi Firebase üzerinden Functions kısmında öğrenebilirsiniz. Orada trigger alanında URL şeklinde yer almaktadır.
 
 ![](https://github.com/berkayoztunc/purple-piggy/blob/master/tutorials/images/fireabase.png)
 
@@ -52,29 +52,29 @@ firebase deploy --only functions
 
 ## Kod detayları
 
-Kodumuz aslında firebase üzerinde basit bir express api şeklinde başlıyoruz. Sonrasında anchor ve web3 js ile bu api uçlarında etkileşim sağlıyoruz. solana pay bizden 2 uç istemekte GET ve POST olmak üzere. 
+Kodumuz aslında Firebase üzerinde basit bir Express API şeklinde başlamaktadır. Sonrasında Anchor ve Web3.js ile bu API uçlarında etkileşim sağlıyoruz. Solana Pay'de benden 2 uç (GET ve POST) istemektedir.
 
-bu kısmı biraz uzun yazıcam çünkü asıl önemli olan konu solana pay kısmı yoksa bir çoğunuz express ile api yazabilirsiniz.
+Bu kısmı biraz uzun yazacağım çünkü asıl önemli olan konu Solana Pay kısmıdır; yoksa bir çoğunuz Express ile API yazabilirsiniz.
 
-Solana pay işlem için QR taratıldığında verilen URL'ye bir get isteği atmakta ve zaten bu url'yi siz QR oluştururken solana pay'in `createQR` kısmına parametre olarak veriyorsunuz.  
+Solana Pay işlemi için QR taratıldığında verilen URL'ye bir GET isteği göndermektedir. Zaten bu URL'yi siz QR oluştururken Solana Pay'in createQR kısmına parametre olarak veriyorsunuz.
 
-`createQR` kullanımı için `/dapp/PurplePiggy/src/components/ClaimFromPiggy.tsx` dosyasına bakabilirsiniz.
+createQR kullanımı için /dapp/PurplePiggy/src/components/ClaimFromPiggy.tsx dosyasına bakabilirsiniz.
 
-Oluşan QR içerisine verilen link, taratıldığında cüzdan uygulaması tarafında otomatik olarak sizin GET ucunuza iletilmekte. Bu kısımda cüzdan bir doğrulama yapmakta bir nevi `options` isteği gibi.
+Oluşan QR içerisindeki link taratıldığında cüzdan uygulaması tarafından sizin GET ucunuza otomatik olarak iletilmektedir. Bu kısımda cüzdan bir doğrulama yapmakta, bir nevi options isteği gibidir.
 
-Sonrasında api ucunuz GET isteğine `200` responsu, icon ve label leri döndüğünde, bu sefer cüzdanınız hemen ardına POST request adımına geçiyor. Cüzdan o sırada loading ekranında bekliyor. 
+Sonrasında API ucunuz GET isteğine 200 response'u, icon'ları ve label'leri döndürdüğünde, bu sefer cüzdanınız hemen ardından POST request adımına geçmektedir. Cüzdan o sırada loading ekranında beklemektedir.
 
-POST isteği ise biraz daha değişik. AYNI URL ye bu sefer post olarak istek atıyor ve body de sadece cüzdan numarasını gönderiyor. !dikkat imzalıyıcı değil sadece cüdan numarası. 
+POST isteği biraz daha farklıdır. AYNI URL'ye bu sefer POST olarak istek atılmakta ve body'de sadece cüzdan numarası gönderilmektedir. Dikkat edin, imzalı değil sadece cüzdan numarası.
 
-Bu işlemden sonra POST kodları içinde 
+Bu işlemden sonra POST kodları içinde:
 ```ts
 const accountField = req.body?.account;
 const account = new web3.PublicKey(accountField);
 ```
 
-şeklinde gelen cüzdanı bir public key'e çeviriyoruz. Burdan sonra geriye sadece anchor ve solana-web3-js ile programımıza ait olan fonksiyona çalıştırmak için gerekli kodları yazıyoru.
+şeklinde gelen cüzdanı bir public key'e çeviriyoruz. Bundan sonra geriye sadece Anchor ve Solana Web3.js ile programımıza ait olan fonksiyonu çalıştırmak için gerekli kodları yazmaktır.
 
-Kodlar okey ama burda bir fark olması gerekmekte. normalde front-end de ve test üzerinde anchor metodlarının `.rpc` bittiğini görmüşsünüzdür. 
+Kodlar tamam, fakat burada bir fark olması gerekmektedir. Normalde front-end ve test üzerinde Anchor metodlarının .rpc ile sonlandığını görmüşsünüzdür. 
 
 ```ts
 // test.ts
@@ -110,23 +110,24 @@ const ix = await program.methods
  ```
  Püf noktası :D 
 
- Burdaki fark isteği `.rpc` göndermiyoruz, zaten bir imzacı olmadığı için elinizde gönderemezsiniz. Çünkü cüzdandan bize sadece account numarası geliyor. Bu yüzden burda `instruction` kullanıyoruz. 
+Püf noktası burada!
 
- oluşan `instruction` bir transection dizisine ekleyip -> serileştirip -> base64'e çeviriyoruz. 
+Buradaki fark, isteği .rpc ile göndermememizdir. Zaten bir imzacı olmadığı için gönderemezsiniz. Çünkü cüzdandan sadece account numarası gelmektedir. Bu yüzden burada instruction kullanmaktayız.
 
- Sonrasında response olarak bu base64 işlem metnini ve mesajımızı gönderiyoruz.
+Oluşan instruction bir transaction dizisine eklenir, ardından serileştirilir ve base64'e çevrilir.
+
+Sonrasında response olarak bu base64 işlem metnini ve mesajımızı göndeririz.
 
  ```ts
  res.status(200).send({ transaction: base64Transaction, message });
  ```
 
- bu işlem sonrasında cüzdan üzerinde gerekli olan bilgiler görünür oluyor ve imza soruyor. Eğer imzalarsa artık etkileşim tamamlanmış oluyor. Burdan sonraki adımları bu örnek de işlemedim ama solana pay de "handle" bölümüne bakarsanız bu kısmınıda tamamlamış olursunuz. 
+Bu işlem sonrasında cüzdan üzerinde gerekli olan bilgiler görünür hale gelir ve imza talep eder. Eğer imzalanırsa, etkileşim tamamlanmış olur. Bundan sonraki adımları bu örnekte işlemedim, fakat Solana Pay'deki "handle" bölümüne bakarak bu kısmı tamamlayabilirsiniz.
 
 
  ## Solana Pay LİNK 
 
-benimde denemeden hiç anlayamadığım bir konu solana pay için link durumu. Solana pay için bazı link şemaları bulunmakta
-
+Benim de denemeden anlayamadığım bir konu, Solana Pay için link durumudur. Solana Pay için bazı link şemaları bulunmaktadır:
 ```ts
 const url = encodeURL({ recipient, amount, reference, label, message, memo });
 
@@ -142,11 +143,11 @@ solana:<recipient>
 ```
 
 
-Bu iki örnek spesifik olarak x kişisinden y kişine SPL ve SOL göndermek için kullanılmakta. Bu örnek de ise biz direk bir programa ait olan bir fonksiyonu çalıştırmak istiyoruz. Bu yüzden bu link şemasını kullanamıyoruz.
+Bu iki örnek spesifik olarak X kişisinden Y kişisine SPL ve SOL göndermek için kullanılmaktadır. Fakat biz direkt bir programa ait olan bir fonksiyonu çalıştırmak istiyoruz. Bu yüzden bu link şemasını kullanamayız.
 
-bunun yerine direk link + query parametreleri ile işlemimizi yapıyoruz. Solana pay tüm alanlarda,  QR oluşturma GET isteği ve POST isteğinde query parametrelerini direk taşmakta. Bu yüzden özellikle bir parametre taşımak istiyorsanız Program metodunuza burda query parametreleri iletmeniz yeterli. 
+Bunun yerine direkt link + query parametreleriyle işlemimizi gerçekleştiririz. Solana Pay, QR oluştururken ve GET isteği gönderirken tüm alanlarda query parametrelerini direk taşımaktadır. Bu yüzden özellikle bir parametre taşımak istiyorsanız, Program metodunuza query parametrelerini iletebilirsiniz.
 
-ben projede aşağıdaki gibi kullandım. Ana api ucuna `&pda` ve `&amount` parametrelerini ekledim. Bu sayede hangi piggy'e ne kadar göndermek istediğine göre farklı QR'lar oluşturup telefona parametre olarak gönderebiliyorum. Solana pay sırasında telefondaki cüzdanınızda bu değerleri değiştirmenize imkan sağlamıyor.
+Ben projede aşağıdaki gibi kullandım. Ana API ucuna &pda ve &amount parametrelerini ekledim. Bu sayede hangi piggy'e ne kadar göndermek istediğime bağlı olarak farklı QR'lar oluşturup telefona parametre olarak gönderebiliyorum. Solana Pay sırasında telefondaki cüzdanınızda bu değerleri değiştirmenize imkan
 
 ```ts
 // dapp/PurplePiggy/src/components/ClaimFromPiggy.vue
