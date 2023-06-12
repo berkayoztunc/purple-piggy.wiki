@@ -96,7 +96,7 @@ Solana cüzdanı kurmadıysanız medium yazsındaki link üzerinde takip edin.
 
 # Kod içersinde olan önemli detaylar
 ## init hesap açılışı için detaylar
-lib.rs içersinde ingilizce olarak tüm satırlar dökünate edilmiş şekildedir. Ama bazı kod detaylarını burada ne işe yaradıklarını anlatıcağım.
+lib.rs içersinde ingilizce olarak tüm satırlar dokümante edilmiş şekildedir. Ama bazı kod detaylarını burada ne işe yaradıklarını anlatıcağım.
 
 ```rust
 
@@ -120,16 +120,16 @@ pub struct CreateVault<'info> {
 ```
 
 
-`instruction` komutu driven olan bir struct'üzerinde kullanılırak program argümanlarını hesap şeması içerisinde kullanabilmeye olanak sağlar.
+`instruction` komutu driven olan bir struct'üzerin de kullanılarak program argümanlarını hesap şeması içerisinde kullanabilmeye olanak sağlar.
 
-Burdaki örnekde `name` ve `percentage` argümanları hesap şeması içerisinde kullanılmak fonksiyon içersine aktarılmaya sağlar. 
+Burdaki örnek de `name` ve `percentage` argümanları hesap şeması içerisinde kullanılmak fonksiyon içersine aktarılmaya sağlar. 
 
 `name` ise rasgele bir PDA hesabı yerine isim ile bir PDA hesabı oluşturmak için kullanılır.
 `percentage` ise hesap şeması içersinde kullanılmak üzere uzunluk değerini almak için kullanılıyor.
 
 Bu iki parametrede sonradan `CreateVault::space(&name,percentage)` ve `name_seed(&name)` fonksiyonlarına gönderiliyor. Bu fonksiyonlar `name` ve `percentage` değerlerini kullanarak hesap şeması içersinde kullanılmak üzere uzunluk değerini hesaplıyor. Rust içinde hesapların belirli bir hacmi olabilmekte. Ve bu hesabı oluştururken bunu hesaplama yapmanız gerekmekte. detaylar için https://www.anchor-lang.com/docs/space
 
-Bizim sistemdeki alan hesabı ile aşağıda fonksiyon içersinde hesaplanıyor. Burada gönderilecek verilen byte cinsinden ne kadar alan sahip olucağı hesaplanıyor. Bu hesaplamayı yaparken `name` ve `percentage` değerlerini kullanıyoruz. özellikle `Vec` değerleri için dökümantasyondada belirtildiği gibi `Vec<T>	4 + (space(T) * amount)` şeklinde `amount` istenmekte, yani array'in uzunluğu ne kadar olucak ve ne tiğinde data tutucak
+Bizim sistemdeki alan hesabı ile aşağıda fonksiyon içersinde hesaplanıyor. Burada gönderilecek verilen byte cinsinden ne kadar alan sahip olucağı hesaplanıyor. Bu hesaplamayı yaparken `name` ve `percentage` değerlerini kullanıyoruz. özellikle `Vec` değerleri için dokümantasyonda belirtildiği gibi `Vec<T> 4 + (space(T) * amount)` şeklinde `amount` istenmekte, yani array'in uzunluğu ne kadar olucak
 
 ```rust
 impl CreateVault<'_> {
@@ -172,9 +172,9 @@ Burdaki space'i hesaplamayı az önce açıkladım.
 
 Geriye `seeds` nedir ve neden bu kadar karmaşık ? 
 
-Seed bir PDA adresi oluşturmak için veriken argümanlar array'i dir. Solana ağı üzerinde PDA açarken bu seedler sayesinde privite anahtarı olamayan benzersiz bir cüzdan numarası üretebilmektesiniz. Genelde solana programları ile bu PDA hesapları ile iletişime geçmekteyiz. Yalnız burda çok üzücü bir durum var, kişiler kendi PDA'leriniz listelerse bile anlamlı olmuyor. 
+Seed bir PDA adresi oluşturmak için verirken argümanlar array'i dir. Solana ağı üzerinde PDA açarken bu seed ler sayesinde privite anahtarı olamayan benzersiz bir cüzdan numarası üretebilmektesiniz. Genelde solana programları ile bu PDA hesapları ile iletişime geçmekteyiz. Yalnız burda çok üzücü bir durum var, kişiler kendi PDA'leriniz listelerse bile anlamlı olmuyor. 
 
-Bunu off-chain veya başka bir metod ile anlaşabilir bir erişim yapmanız gerekmekte. Eğer seed benzersiz değişkenler vermezseni sonuçlar herzaman aynı üretilir, ve init olan bir PDA pubkey'i birdaha üretilemez. Bu yüzden `name_seed` fonksiyonu ile gelen `name` değerini 32 byte'a küçültüp geri döndürüyoruz, üzerine  'vault' metinin byte şekilde ekliyoruz ve en son olarak `authority` değerini ekliyoruz. Bu sayede her PDA adresi farklı olucak ve aynı isimdeki PDA adresleri aynı cüzdan için aynı olucak olucak. Seed kısmı biraz karmaşık olabilir ama faydalarını anladığınızda solana ağı içğnde bir cüzdan adresi ile aynı program için birden fazla PDA oluşturmayı anlamış olucaksınız. 
+Bunu off-chain veya başka bir metod ile anlaşabilir bir erişim yapmanız gerekmekte. Eğer seed benzersiz değişkenler vermezseni sonuçlar her zaman aynı üretilir, ve init olan bir PDA pubkey'i bir daha üretilemez. Bu yüzden `name_seed` fonksiyonu ile gelen `name` değerini 32 byte'a küçültüp geri döndürüyoruz, üzerine  'vault' metinin byte şekilde ekliyoruz ve en son olarak `authority` değerini ekliyoruz. Bu sayede her PDA adresi farklı olucak ve aynı isimdeki PDA adresleri aynı cüzdan için aynı olucak olucak. Seed kısmı biraz karmaşık olabilir ama faydalarını anladığınızda solana ağı içinde bir cüzdan adresi ile aynı program için birden fazla PDA oluşturmayı anlamış olucaksınız. 
 
 
 ## DPA'den sol transfer etme
