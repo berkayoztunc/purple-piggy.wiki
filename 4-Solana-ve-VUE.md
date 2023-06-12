@@ -1,9 +1,8 @@
-Selam şimdi solana ağında devnet üzerine yüklediğimiz bir program ile VUE ile nasıl bağlantı kurulur ona bakalım.
-Genellikle react örnekleri mevcut, ama ben bu eğitimde vue'de kullanabiliceğini göstericeğim. O yüzden herkez next yada react öğrenmesine gerek yok. 
+Selam! Şimdi Solana ağındaki bir devnet üzerinde yüklediğimiz bir programı Vue.js ile nasıl bağlantı kurabileceğimizi inceleyelim. Genellikle React örnekleri yaygındır, ancak bu eğitimde Vue.js kullanarak da aynı işlemi gerçekleştirebileceğimizi göstereceğim. Dolayısıyla, herkesin Next.js veya React öğrenmesine gerek yok.
 
-vue için gerekli olan `solana-vue-wallet` kurmanız, diğer anchor, serum ve web3 zaten ts olarak uygun bir şekilde çalışmakta. Wallet bağlantısı kurmak içinde useAnchorWallet hooku veya useWallet hooku kullanabilirsiniz. ben bu işlemler için useWorkspace.ts dosyasını oluşturdum. İçerisinde `program`, `wallet` ve `Provider` bağlantılarını kuruyorum. Sistemin tüm web3 ayarlarıda o dosyada bulunmaktadır.
+Vue.js için gerekli olan solana-vue-wallet kütüphanesini projenize eklemeniz gerekmektedir. Diğer gereksinimler olan Anchor, Serum ve Web3 zaten TypeScript olarak uyumlu bir şekilde çalışmaktadır. Wallet bağlantısı kurmak için useAnchorWallet veya useWallet hook'larını kullanabilirsiniz. Ben bu işlemleri gerçekleştirmek için useWorkspace.ts dosyasını oluşturdum. Bu dosyada program, wallet ve Provider bağlantılarını kuruyorum. Aynı zamanda sistemdeki tüm Web3 ayarları da bu dosyada bulunmaktadır.
 
-Vue projemizin dizini şu şekilde 
+Vue projemizin dizini aşağıdaki gibi olmalıdır:
     
     ```sh
     dapp/PurplePiggy
@@ -18,10 +17,9 @@ Vue projemizin dizini şu şekilde
         |__ App.vue
         |__ main.ts
     ```
-    Kodların detayları için repoyu inceleyebilirsiniz, listede verilen dosyalar kendi içinde dökümante edilmiştir. 
+Kodların detayları için repoyu inceleyebilirsiniz. Listelenen dosyalarda ayrıntılı bir şekilde açıklamalar bulunmaktadır.
 
-    Diğer dosyalar zaten tailwind,vite,vue boilerplate ile gelmekte. Isterseniz sizde sıfırdan bir kurulum yaparak başlayabilirsiniz. 
-    yeni bir vue projesi oluşturmak için. (Vite cli kurulu olmalıdır.)
+Diğer dosyalar zaten Tailwind CSS, Vite ve Vue boilerplate ile birlikte gelmektedir. İsterseniz siz de sıfırdan bir kurulum yaparak başlayabilirsiniz. Yeni bir Vue projesi oluşturmak için aşağıdaki adımları takip edebilirsiniz. (Vite CLI'nin yüklü olması gerekmektedir.)
 
     ```sh
     yarn create vite-app PurplePiggy
