@@ -1,7 +1,7 @@
 # Baştan sona bir solana eğitimi
 Selam herkeze, internet de genelde örnekler arasında 100% döngüyü sağlayan pek örnekler bulamadığım için madem öyle ben bildiklerimle bir örnek yapıyım dedim. Bu seride 3 farklı alan anlatıcağım, tabi içerisinde bir çok teknoloji var.
  
-## Sistemler
+## Sistemler
 - Anchor lang ile bir solana programı geliştirmek
 - Geliştirdiğimiz Anchor programına front-end (Vue) üzerinden bağlanmak ve işlem yapmak
 - Solana pay ile geliştirdiğimiz anchor programına qr ile işlem talebi göndermek 
