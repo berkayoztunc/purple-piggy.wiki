@@ -10,12 +10,12 @@ Selam herkeze, internet de genelde örnekler arasında 100% döngüyü sağlayan
 Eğitime başlamadan önce bir çok yazılım vs kurmanız gerekmekte ama ben bunuda biraz kolaylaştırmak adına bazı öneriler ekledim.
 Kurulumlu gereksinimler
 
-### Dev container 
+### Dev container 
 anchor solana ve nodejs içeren bir dev container oluşturdum. dev container içinde solana cli wallet'ı yeniden oluşturmanız gerekmekte.
 
 Dev container detayaları için [burada](https://github.com/berkayoztunc/anchor-dev-container) link adresinden nasıl kurulacağını öğrenebilirsiniz. Bu proje içinde kurulu sadece docker komutlarını çalıştırmanız yeterli. 
 
-
+### Normal kurulum
 
 ide
 https://medium.com/nerd-for-tech/install-visual-studio-code-fe3908c5cf15
@@ -40,6 +40,8 @@ https://www.anchor-lang.com/docs/installation
 
 firebase cli
 https://firebase.google.com/docs/cli
+
+### Kurulumsuz direk kullanmak için 
 
 Okey eğer bunları kurmaya üşendiyseniz o zaman direk 2 site size yeterli olucaktır ama örnek repo kurulum yapılmış şekilde kodlar barındırmakta. 
 https://beta.solpg.io
